@@ -9,3 +9,6 @@ dist/
 
 # C++
 build/
+
+# Third-party downloads (scripts/fetch_jedi_linear.py)
+external/
