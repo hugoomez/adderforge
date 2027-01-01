@@ -1,5 +1,7 @@
 # adderforge
 
+[![CI](https://github.com/hugoomez/adderforge/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hugoomez/adderforge/actions/workflows/ci.yml?query=branch%3Amain)
+
 **Question:** when a neural network on an FPGA applies the same small constant matrix many times, can a long, one-off search find a smaller adder circuit for it than a compiler does in its normal run?
 
 ## Why it matters
