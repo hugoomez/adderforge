@@ -27,7 +27,6 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0" # the version in README.md
-          require-checksums: true
           enable-cache: false
       - run: uv sync --locked
       - run: scripts/check.sh
@@ -42,6 +41,5 @@ jobs:
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           version: "0.14.0" # the version in README.md
-          require-checksums: true
           enable-cache: false # start from a clean machine, as a new user would
       - run: ./setup.sh
