@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Fast checks: private files, ruff and pytest. Runs them all, never uses the network.
+# Fast checks: private files, ruff, mypy and pytest. Runs them all, never uses the network.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
 
-for tool in ruff pytest; do
+for tool in ruff mypy pytest; do
     if [[ ! -x .venv/bin/$tool ]]; then
         echo "ERROR: .venv/bin/$tool is missing. Run ./setup.sh first." >&2
         exit 1
@@ -26,6 +26,9 @@ echo "==> ruff format"
 
 echo "==> ruff lint"
 .venv/bin/ruff check || failed+=("ruff lint")
+
+echo "==> mypy"
+.venv/bin/mypy || failed+=("mypy")
 
 echo "==> pytest"
 .venv/bin/pytest -q || failed+=("pytest")
