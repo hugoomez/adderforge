@@ -1,0 +1,16 @@
+# Environment only: there is no package to install yet.
+[project]
+name = "adderforge"
+version = "0.0.0"
+description = "Search for smaller adder circuits for constant matrices repeated in FPGA neural networks"
+requires-python = "==3.12.*"
+# HGQ2 is left out on purpose: HGQ2 0.3.0 needs quantizers>=2.1, while alkaid
+# and da4ml need quantizers<2. Training will get its own environment.
+dependencies = [
+    "alkaid==0.8.2",
+    "da4ml==0.6.0",
+    "yowasp-yosys==0.72.0.0.post1310",
+]
+
+[tool.uv]
+package = false
