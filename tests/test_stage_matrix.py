@@ -85,7 +85,7 @@ def test_solvers_misread_arrays_not_in_c_order(solver, layout):
     kernel = c_order_kernel([[3, 5], [7, 5]])
     if layout == "fortran":
         bad = np.asfortranarray(kernel)
-        misread = [[3, 7], [5, 5]]
+        misread = [[3, 7], [5, 6]]
     else:
         backing = np.zeros((4, 4), dtype=np.float32)
         backing[::2, ::2] = kernel
