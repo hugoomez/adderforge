@@ -25,7 +25,34 @@ Finding the best sharing is a hard combinatorial problem, and compilers have to 
 
 ## Status
 
-Early stage. There is no code and there are no results in this repository yet.
+Early stage. The repository only contains the pinned environment; there is no search code and there are no results yet.
+
+## Installation
+
+You need an x86-64 Linux system with a few system packages. On Ubuntu:
+
+```
+sudo apt-get install ca-certificates curl git g++
+```
+
+You also need [uv](https://docs.astral.sh/uv/), which installs without sudo (open a new shell afterwards so that it is on your `PATH`):
+
+```
+curl -LsSf https://astral.sh/uv/0.14.0/install.sh | sh
+```
+
+Then, from a clone of this repository:
+
+```
+./setup.sh
+```
+
+It installs the locked Python dependencies in `.venv/` (uv downloads Python 3.12 if the system does not have it), downloads JEDI-linear at a pinned commit into `external/`, and checks that everything works. It never uses sudo and can be run again at any time. To repeat only the check, run `.venv/bin/python scripts/check_env.py`.
+
+Tested on:
+
+- Ubuntu 24.04 on WSL2, with GCC 13.3
+- a clean `ubuntu:24.04` Docker container, with GCC 13.3
 
 ## Planned components
 
