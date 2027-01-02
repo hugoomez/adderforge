@@ -32,7 +32,9 @@ H1 and H2 are decided with the search frozen at the tag `search-v1` (section 6).
 
 ## 4. Comparisons and budgets
 
-**Best-of-30.** Alkaid's `cmvm_solve` with `method0` in {`wmc`, `wmc-dc`, `wmc-pdc`, `mc`, `mc-dc`, `mc-pdc`} × `hard_dc` in {−1, 0, 1, 2, 3}, and every other option at its default; (`wmc`, −1) is Alkaid's default. All 30 circuits of a group go to Yosys. The rival is the one with the fewest LUTs **for that group**, not one configuration for the whole network, among those within the latency limit (section 5). It is a single number, the rival's best, while the search is judged seed by seed.
+**Same inputs for every method.** Alkaid's solver takes the range of each input (`qintervals`) and its arrival time (`latencies`) as arguments. If `qintervals` is not passed, Alkaid 0.8.2 assumes that every input lies in [−128, 127] with step 1, whatever the network needs, and that would handicap the rival. So the 30 configurations, the restarts, the default circuit of section 5 and our search all receive the real input ranges of the group, and input latencies of 0. In the restarts, the ranges are permuted together with the inputs.
+
+**Best-of-30.** Alkaid's `cmvm_solve` with `method0` in {`wmc`, `wmc-dc`, `wmc-pdc`, `mc`, `mc-dc`, `mc-pdc`} × `hard_dc` in {−1, 0, 1, 2, 3}. Apart from the inputs above, every other option keeps its default; (`wmc`, −1) is Alkaid's default. All 30 circuits of a group go to Yosys. The rival is the one with the fewest LUTs **for that group**, not one configuration for the whole network, among those within the latency limit (section 5). It is a single number, the rival's best, while the search is judged seed by seed.
 
 **Restarts.** Alkaid is run repeatedly on the same matrix with its inputs and outputs randomly permuted, taking the 30 configurations in turn, until it has used the CPU time of our slowest seed on that group (same machine, one thread; the number of restarts is recorded so that the run can be repeated). Among its circuits within the latency limit, the 30 distinct ones that are cheapest by Alkaid's own cost estimate go to Yosys, and the one with the fewest LUTs is kept. If none beats the best-of-30 circuit, that circuit is kept. There is one restart run per seed.
 
@@ -42,7 +44,7 @@ H1 and H2 are decided with the search frozen at the tag `search-v1` (section 6).
 
 ## 5. Latency
 
-The latency of a circuit is the latest arrival time at any of its outputs under Alkaid's delay model with default parameters and all inputs arriving at time 0, recomputed by the judge. For each group, the limit is 1.02 × the latency of the circuit that Alkaid builds with its default options. The limit applies equally to our circuits, to the 30 configurations and to the restarts: a circuit above it does not count, for anyone. Adder depth is published as well.
+The latency of a circuit is the latest arrival time at any of its outputs under Alkaid's delay model with default parameters and all inputs arriving at time 0, recomputed by the judge. For each group, the limit is 1.02 × the latency of the circuit that Alkaid builds with its default options and the inputs of section 4. The limit applies equally to our circuits, to the 30 configurations and to the restarts: a circuit above it does not count, for anyone. Adder depth is published as well.
 
 Hardware latency is a whole number of clock cycles, so this model can pass where the hardware gains a cycle, or the reverse. Section 8 covers that.
 
