@@ -10,6 +10,7 @@ import tomllib
 from fractions import Fraction
 from importlib import metadata
 from pathlib import Path
+from typing import Any
 
 import fetch_jedi_linear as jedi
 
@@ -141,11 +142,11 @@ def check_cpp() -> None:
             print(f"  deliberate error caught: {expected}")
 
 
-def stage_matrix(stage) -> tuple[list[list[Fraction]], int]:
+def stage_matrix(stage: Any) -> tuple[list[list[Fraction]], int]:
     """Coefficients (outputs x inputs) and adder count of one circuit stage.
 
     Follows the operations with exact arithmetic instead of trusting the
-    library's own `kernel` property.
+    library's own `kernel` property. `stage` is Any because neither library has types.
     """
     n_inputs, n_outputs = stage.shape
     values: list[list[Fraction]] = []

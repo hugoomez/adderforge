@@ -2,7 +2,7 @@
 
 ## Commands
 
-- `scripts/check.sh`: fast checks (private files, ruff, pytest), no network. Run it before every commit. A Stop hook also runs it and does not let you finish while it fails.
+- `scripts/check.sh`: fast checks (private files, ruff, mypy, pytest), no network. Run it before every commit. A Stop hook also runs it and does not let you finish while it fails.
 - `.venv/bin/pytest tests/test_stage_matrix.py::test_rebuilds_the_solved_matrix`: one test. Add `-k "dense and alkaid"` to pick cases.
 - `.venv/bin/ruff format && .venv/bin/ruff check --fix`: fix formatting and simple lint errors.
 - `./setup.sh`: full environment check, slower. Run it after changing dependencies or the scripts it uses.

@@ -17,6 +17,7 @@ package = false
 
 [dependency-groups]
 dev = [
+    "mypy==2.5.0",
     "pytest==9.2.0",
     "ruff==0.17.8",
 ]
@@ -26,6 +27,15 @@ line-length = 100
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+strict = true
+files = ["scripts"]
+
+# These two ship no type information; everything else must have it.
+[[tool.mypy.overrides]]
+module = ["alkaid.*", "da4ml.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
