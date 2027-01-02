@@ -29,6 +29,8 @@ Finding the best sharing is a hard combinatorial problem, and compilers have to 
 
 Early stage. The repository only contains the pinned environment; there is no search code and there are no results yet.
 
+The hypotheses, metrics and success criteria are fixed in [PROTOCOL.md](PROTOCOL.md), written before any measurement.
+
 ## Installation
 
 You need an x86-64 Linux system with a few system packages. On Ubuntu:
