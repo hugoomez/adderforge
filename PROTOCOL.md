@@ -15,7 +15,7 @@ This protocol was not written from a blank slate:
 
 ## 2. Hypotheses
 
-- **H1a and H1b.** On the heavily repeated matrices of the permutation-invariant JEDI-linear network with 128 particles and 3 features (H1a) or 16 features (H1b), the search saves at least 5 % of the LUTs against the best of 30 Alkaid configurations, and uses fewer LUTs than random restarts of Alkaid given the same CPU time, with identical output and at most 2 % more latency. "H1 holds" is said only if both hold. If one holds, that network is named and the other is stated as failed.
+- **H1a and H1b.** On the heavily repeated matrices of the permutation-invariant JEDI-linear network with 128 particles and 3 features (H1a) or 16 features (H1b), the search saves at least 5 % of the LUTs against the best of 30 Alkaid configurations, and uses fewer LUTs than random restarts of Alkaid given the same CPU time, with identical output and a latency at most 2 % above that of Alkaid's own circuit for the same matrix (the faster of two, defined in section 5). "H1 holds" is said only if both hold. If one holds, that network is named and the other is stated as failed.
 - **H2.** The same is true, with a threshold of 2 %, on a second family: a muon-tracking network, a convolution trained on the public [fake-TGC](https://huggingface.co/datasets/Calad/fake-TGC) dataset. H2 tests that the effect exists in another family, not that it has the same size. Below 2 % the search is not worth its cost.
 - **H3.** A search heuristic proposed by a language model beats ours on unseen dense matrices (section 9).
 
@@ -36,6 +36,8 @@ H1 and H2 are decided with the search frozen at the tag `search-v1` (section 6).
 
 **Best-of-30.** Alkaid's `cmvm_solve` with `method0` in {`wmc`, `wmc-dc`, `wmc-pdc`, `mc`, `mc-dc`, `mc-pdc`} × `hard_dc` in {−1, 0, 1, 2, 3}. Apart from the inputs above, every other option keeps its default; (`wmc`, −1) is Alkaid's default. All 30 circuits of a group go to Yosys. The rival is the one with the fewest LUTs **for that group**, not one configuration for the whole network, among those within the latency limit (section 5). It is a single number, the rival's best, while the search is judged seed by seed.
 
+**One-bit inputs.** When Alkaid compiles a network, its tracer does not always send the whole matrix to `cmvm_solve`: with its default options it first moves inputs that are 1 bit wide into lookup tables, six at a time, and only the rest becomes adders. Calling `cmvm_solve` directly misses that. A group is in this case if the tracer, run with its default options on the group's matrix and real input ranges, returns a circuit with at least one lookup table; in Alkaid 0.8.2 that happens when some output has non-zero weights on 6 or more one-bit inputs. For such a group the rival also includes the full circuit that the tracer generates, as a 31st candidate measured in the same way. The judge checks that it computes the same matrix, going through every entry of its tables. The number of groups in this case is published for every network.
+
 **Restarts.** Alkaid is run repeatedly on the same matrix with its inputs and outputs randomly permuted, taking the 30 configurations in turn, until it has used the CPU time of our slowest seed on that group (same machine, one thread; the number of restarts is recorded so that the run can be repeated). Among its circuits within the latency limit, the 30 distinct ones that are cheapest by Alkaid's own cost estimate go to Yosys, and the one with the fewest LUTs is kept. If none beats the best-of-30 circuit, that circuit is kept. There is one restart run per seed.
 
 **Search.** It may start from any of the 30 configuration circuits. For each group and seed it gets B work units and may send at most 30 circuits to Yosys. It returns the one with the fewest LUTs within the latency limit. If none is valid and better, it returns the best-of-30 circuit and saves 0 on that group.
@@ -44,7 +46,9 @@ H1 and H2 are decided with the search frozen at the tag `search-v1` (section 6).
 
 ## 5. Latency
 
-The latency of a circuit is the latest arrival time at any of its outputs under Alkaid's delay model with default parameters and all inputs arriving at time 0, recomputed by the judge. For each group, the limit is 1.02 × the latency of the circuit that Alkaid builds with its default options and the inputs of section 4. The limit applies equally to our circuits, to the 30 configurations and to the restarts: a circuit above it does not count, for anyone. Adder depth is published as well.
+The latency of a circuit is the latest arrival time at any of its outputs under Alkaid's delay model, with all inputs arriving at time 0, recomputed by the judge. The parameters of the model are the ones Alkaid uses when it compiles a network (the defaults of its tracer: adder size 1, carry size 1), not the ones `cmvm_solve` reports (−1, −1). They are frozen with `judge-v1`.
+
+For each group, the limit is 1.02 × the lower of two latencies: that of the circuit Alkaid builds with its default options, and that of the circuit it builds with `hard_dc=2`, the option that the authors of JEDI-linear used. Both get the inputs of section 4 and both are among the 30 configurations, so at least one rival circuit is always within the limit. The limit applies equally to our circuits, to the 30 configurations and to the restarts: a circuit above it does not count, for anyone. Adder depth is published as well.
 
 Hardware latency is a whole number of clock cycles, so this model can pass where the hardware gains a cycle, or the reverse. Section 8 covers that.
 
